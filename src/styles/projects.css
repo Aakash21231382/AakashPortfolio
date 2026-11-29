@@ -295,7 +295,7 @@
 
 .modal-container-wrapper {
   position: relative;
-  max-width: 920px;
+  max-width: 860px;
   width: 100%;
 }
 
@@ -335,7 +335,8 @@
   overflow: hidden;
   position: relative;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  max-height: 85vh;
+  max-height: 88vh;
+  width: 100%;
 }
 
 .modal-top-accent {
@@ -349,9 +350,9 @@
 
 /* Internal Scroll Container with Customized Slim Scrollbar */
 .modal-scroll-inner {
-  max-height: 85vh;
+  max-height: 88vh;
   overflow-y: auto;
-  padding: 34px 30px;
+  padding: 30px 28px;
 }
 
 /* Sleek Interior Scrollbar */
@@ -373,22 +374,36 @@
   background: var(--accent-cyan);
 }
 
+/* 1. TOP IMAGE PREVIEW FRAME */
 .modal-preview-wrapper {
   background: var(--bg-secondary);
   border: 1px solid var(--border-card);
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
-  height: 280px;
+  width: 100%;
+  max-height: 420px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 15px;
+  padding: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
 .modal-preview-img {
   width: 100%;
   height: 100%;
+  max-height: 395px;
   object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+
+/* 2. BOTTOM DETAILS PANE */
+.modal-details-pane {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 .modal-cat-badge {
@@ -401,24 +416,62 @@
   border: 1px solid currentColor;
 }
 
+.modal-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: liveDotGlow 1.8s infinite;
+}
+
+@keyframes liveDotGlow {
+  0% { opacity: 0.6; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0.6; transform: scale(0.9); }
+}
+
 .modal-project-title {
   color: var(--text-primary) !important;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 800;
-  margin: 6px 0 2px 0;
+  margin: 6px 0 3px 0;
+  line-height: 1.35;
 }
 
 .modal-tagline {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  line-height: 1.5;
 }
 
 .modal-description {
   color: var(--text-desc) !important;
-  font-size: 14px;
-  line-height: 1.7;
-  margin-bottom: 16px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+/* Features Grid */
+.modal-features-section {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 18px 20px;
 }
 
 .modal-subtitle {
@@ -427,20 +480,34 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.modal-features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .modal-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 18px;
+  }
 }
 
 .modal-feature-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   color: var(--text-desc) !important;
-  font-size: 13px;
-  margin-bottom: 6px;
+  font-size: 13.5px;
+  line-height: 1.55;
 }
 
 .feature-icon {
-  font-size: 14px;
+  font-size: 15px;
   flex-shrink: 0;
+  margin-top: 3px;
 }
 
 .modal-tech-badge {
@@ -541,7 +608,13 @@
   }
 
   .modal-preview-wrapper {
-    height: 190px;
+    max-height: 240px;
+    padding: 8px;
+    margin-bottom: 18px;
+  }
+
+  .modal-preview-img {
+    max-height: 220px;
   }
 
   .modal-project-title {

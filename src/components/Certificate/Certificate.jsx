@@ -2,12 +2,12 @@ import React, { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import "../../styles/certificate.css";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  FiX, 
-  FiAward, 
-  FiCheckCircle, 
-  FiMaximize2, 
-  FiChevronLeft, 
+import {
+  FiX,
+  FiAward,
+  FiCheckCircle,
+  FiMaximize2,
+  FiChevronLeft,
   FiChevronRight,
   FiEye,
   FiExternalLink
@@ -99,6 +99,17 @@ const myCertificates = [
     glowColor: "rgba(59, 130, 246, 0.45)",
     skills: ["Distributed Computing", "MapReduce Architecture", "Data Replication", "Cloud SLA"]
   },
+  {
+    id: 8,
+    title: "Computer Hacking Forensic Investigator (CHFI)",
+    issuer: "E & ICT Academy, IIT Kanpur",
+    category: "iit",
+    type: "Cyber Security & Digital Forensics",
+    image: CyberSecurity,
+    color: "#3B82F6", // Royal Blue
+    glowColor: "rgba(59, 130, 246, 0.45)",
+    skills: ["Digital Forensics", "Incident Response", "Network Forensics", "Evidence Collection"]
+  },
 ];
 
 const Certificates = () => {
@@ -141,7 +152,7 @@ const Certificates = () => {
     if (total === 0) return {};
 
     let diff = index - activeIndex;
-    
+
     // Circular wrap around
     if (diff > total / 2) diff -= total;
     if (diff < -total / 2) diff += total;
@@ -188,7 +199,7 @@ const Certificates = () => {
   return (
     <section className="certificates-section" id="certificates">
       <div className="container">
-        
+
         {/* Section Header with Dual-Tone Gradient Title */}
         <div className="text-center mb-5">
           <span className="section-badge badge-certificates">Verified Credentials</span>
@@ -201,13 +212,13 @@ const Certificates = () => {
         </div>
 
         {/* 3D COVERFLOW SLIDER STAGE */}
-        <div 
+        <div
           className="coverflow-stage-wrapper"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
           {/* Ambient Lighting Behind Active Certificate */}
-          <div 
+          <div
             className="coverflow-ambient-glow"
             style={{
               background: `radial-gradient(circle, ${certificatesList[activeIndex]?.glowColor || 'rgba(56, 189, 248, 0.35)'} 0%, transparent 70%)`
@@ -215,8 +226,8 @@ const Certificates = () => {
           ></div>
 
           {/* Navigation Arrow: Prev */}
-          <button 
-            className="coverflow-nav-btn prev-btn" 
+          <button
+            className="coverflow-nav-btn prev-btn"
             onClick={handlePrev}
             aria-label="Previous Certificate"
           >
@@ -254,12 +265,12 @@ const Certificates = () => {
                     <span className="coverflow-issuer-pill">
                       <FiAward className="me-1" style={{ color: cert.color }} /> {cert.issuer}
                     </span>
-                    <span 
-                      className="coverflow-verified-tag" 
-                      style={{ 
-                        color: cert.color, 
-                        borderColor: `${cert.color}40`, 
-                        background: `${cert.color}15` 
+                    <span
+                      className="coverflow-verified-tag"
+                      style={{
+                        color: cert.color,
+                        borderColor: `${cert.color}40`,
+                        background: `${cert.color}15`
                       }}
                     >
                       <FiCheckCircle className="me-1" /> Verified
@@ -268,13 +279,13 @@ const Certificates = () => {
 
                   {/* High-Clarity Certificate Image Frame (Full & Uncropped) */}
                   <div className="coverflow-img-frame">
-                    <img 
-                      src={cert.image} 
-                      alt={cert.title} 
-                      className="coverflow-cert-img" 
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="coverflow-cert-img"
                       draggable={false}
                     />
-                    
+
                     {/* Center Card Hover / Click Prompt */}
                     <div className="coverflow-hover-prompt">
                       <span className="inspect-btn-pill" style={{ background: cert.color }}>
@@ -313,8 +324,8 @@ const Certificates = () => {
           </div>
 
           {/* Navigation Arrow: Next */}
-          <button 
-            className="coverflow-nav-btn next-btn" 
+          <button
+            className="coverflow-nav-btn next-btn"
             onClick={handleNext}
             aria-label="Next Certificate"
           >
@@ -357,7 +368,7 @@ const Certificates = () => {
           {selectedCert && (
             <div className="cert-modal-backdrop" onClick={() => setSelectedCert(null)}>
               <div className="cert-modal-wrapper" onClick={(e) => e.stopPropagation()}>
-                
+
                 {/* Floating Outside Close Button */}
                 <button
                   className="cert-modal-close-outside"
@@ -383,14 +394,14 @@ const Certificates = () => {
                   <div className="cert-modal-top-accent" style={{ background: selectedCert.color }}></div>
 
                   <div className="cert-modal-inner-scroll">
-                    
+
                     {/* Modal Header Bar */}
                     <div className="cert-modal-head-bar mb-3">
                       <div className="d-flex align-items-center gap-2 flex-wrap">
                         <span className="cert-modal-issuer-badge">
                           <FiAward className="me-1" /> {selectedCert.issuer}
                         </span>
-                        <span 
+                        <span
                           className="cert-modal-type-badge"
                           style={{ color: selectedCert.color, borderColor: selectedCert.color }}
                         >
@@ -415,7 +426,7 @@ const Certificates = () => {
                       <h6 className="cert-skills-heading">Verified Core Competencies:</h6>
                       <div className="d-flex flex-wrap gap-2 mt-2">
                         {selectedCert.skills.map((skill, idx) => (
-                          <span 
+                          <span
                             key={idx}
                             className="cert-modal-chip"
                             style={{

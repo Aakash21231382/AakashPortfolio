@@ -202,102 +202,103 @@ const Projects = () => {
 
                     {/* Inner Modal Scrollable Content Container */}
                     <div className="modal-scroll-inner">
-                      <div className="row g-4 align-items-center">
-                        
-                        {/* Left: Project Preview Mockup */}
-                        <div className="col-lg-6">
-                          <div className="modal-preview-wrapper">
-                            <img
-                              src={selectedProject.image}
-                              alt={selectedProject.title}
-                              className="modal-preview-img"
-                            />
+                      
+                      {/* Top: Project Preview Mockup (Full Width Banner) */}
+                      <div className="modal-preview-wrapper">
+                        <img
+                          src={selectedProject.image}
+                          alt={selectedProject.title}
+                          className="modal-preview-img"
+                        />
+                      </div>
+
+                      {/* Bottom: Full Details Content */}
+                      <div className="modal-details-pane">
+                        <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                          <span 
+                            className="modal-cat-badge"
+                            style={{ color: selectedProject.accentColor, borderColor: selectedProject.accentColor }}
+                          >
+                            {selectedProject.category}
+                          </span>
+
+                          {selectedProject.liveLink && (
+                            <span className="modal-status-pill">
+                              <span className="live-dot"></span> Live Project
+                            </span>
+                          )}
+                        </div>
+
+                        <h3 className="modal-project-title">{selectedProject.title}</h3>
+                        <p className="modal-tagline" style={{ color: selectedProject.accentColor }}>
+                          {selectedProject.tagline}
+                        </p>
+
+                        <p className="modal-description">{selectedProject.description}</p>
+
+                        {/* Features Checkmarks */}
+                        {selectedProject.features && (
+                          <div className="modal-features-section mb-4">
+                            <h6 className="modal-subtitle">Key Features & Architecture:</h6>
+                            <div className="modal-features-grid">
+                              {selectedProject.features.map((feat, i) => (
+                                <div key={i} className="modal-feature-item">
+                                  <FiCheckCircle className="me-2 feature-icon" style={{ color: selectedProject.accentColor }} />
+                                  <span>{feat}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Complete Tech Stack */}
+                        <div className="modal-tech-stack mb-4">
+                          <h6 className="modal-subtitle">Technologies Used:</h6>
+                          <div className="d-flex flex-wrap gap-2">
+                            {selectedProject.techStack.map((tech, i) => (
+                              <span
+                                key={i}
+                                className="modal-tech-badge"
+                                style={{
+                                  color: tech.color || selectedProject.accentColor,
+                                  background: `${tech.color || selectedProject.accentColor}14`,
+                                  borderColor: `${tech.color || selectedProject.accentColor}35`
+                                }}
+                              >
+                                {tech.name}
+                              </span>
+                            ))}
                           </div>
                         </div>
 
-                        {/* Right: Full Details Content */}
-                        <div className="col-lg-6">
-                          <div className="modal-details-pane">
-                            <div className="d-flex align-items-center gap-2 mb-2">
-                              <span 
-                                className="modal-cat-badge"
-                                style={{ color: selectedProject.accentColor, borderColor: selectedProject.accentColor }}
-                              >
-                                {selectedProject.category}
-                              </span>
-                            </div>
+                        {/* Modal Action Buttons */}
+                        <div className="modal-actions-row">
+                          {selectedProject.liveLink ? (
+                            <a
+                              href={selectedProject.liveLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn-modal-live"
+                              style={{ background: `linear-gradient(90deg, ${selectedProject.accentColor}, #0284c7)` }}
+                            >
+                              <FiExternalLink className="me-2" /> Launch Live Demo
+                            </a>
+                          ) : (
+                            <span className="btn-modal-disabled">
+                              <FiCode className="me-2" /> Local Project
+                            </span>
+                          )}
 
-                            <h3 className="modal-project-title">{selectedProject.title}</h3>
-                            <p className="modal-tagline" style={{ color: selectedProject.accentColor }}>
-                              {selectedProject.tagline}
-                            </p>
-
-                            <p className="modal-description">{selectedProject.description}</p>
-
-                            {/* Features Checkmarks */}
-                            {selectedProject.features && (
-                              <div className="modal-features-list mb-3">
-                                <h6 className="modal-subtitle">Key Features & Architecture:</h6>
-                                {selectedProject.features.map((feat, i) => (
-                                  <div key={i} className="modal-feature-item">
-                                    <FiCheckCircle className="me-2 feature-icon" style={{ color: selectedProject.accentColor }} />
-                                    <span>{feat}</span>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
-
-                            {/* Complete Tech Stack */}
-                            <div className="modal-tech-stack mb-4">
-                              <h6 className="modal-subtitle">Technologies Used:</h6>
-                              <div className="d-flex flex-wrap gap-2">
-                                {selectedProject.techStack.map((tech, i) => (
-                                  <span
-                                    key={i}
-                                    className="modal-tech-badge"
-                                    style={{
-                                      color: tech.color || selectedProject.accentColor,
-                                      background: `${tech.color || selectedProject.accentColor}14`,
-                                      borderColor: `${tech.color || selectedProject.accentColor}35`
-                                    }}
-                                  >
-                                    {tech.name}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-
-                            {/* Modal Action Buttons */}
-                            <div className="modal-actions-row">
-                              {selectedProject.liveLink ? (
-                                <a
-                                  href={selectedProject.liveLink}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="btn-modal-live"
-                                  style={{ background: `linear-gradient(90deg, ${selectedProject.accentColor}, #0284c7)` }}
-                                >
-                                  <FiExternalLink className="me-2" /> Launch Live Demo
-                                </a>
-                              ) : (
-                                <span className="btn-modal-disabled">
-                                  <FiCode className="me-2" /> Local Project
-                                </span>
-                              )}
-
-                              {selectedProject.githubLink && (
-                                <a
-                                  href={selectedProject.githubLink}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="btn-modal-github"
-                                >
-                                  <FiGithub className="me-2" /> View Repository
-                                </a>
-                              )}
-                            </div>
-
-                          </div>
+                          {selectedProject.githubLink && (
+                            <a
+                              href={selectedProject.githubLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn-modal-github"
+                            >
+                              <FiGithub className="me-2" /> View Repository
+                            </a>
+                          )}
                         </div>
 
                       </div>

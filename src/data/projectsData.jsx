@@ -7,6 +7,7 @@ import TitanAdmin from "../assets/TitanAdmin.png";
 import MedicareImage from "../assets/medicare.png";
 import AstrologyImage from "../assets/AstrologyImage.png";
 import MentoringMindsImage from "../assets/MentoringMindsImage.png"
+import AIInterviewImage from "../assets/AIInterviewImage.png"
 
 const projects = [
   {
@@ -358,6 +359,62 @@ const projects = [
       { name: "REST APIs", color: "#009688" },
       { name: "Payment Gateway", color: "#0C2340" },
       { name: "React Icons", color: "#E91E63" }
+    ],
+  },
+  {
+    id: 10,
+    title: "AI Interview - Smart AI-Powered Mock Interview Platform",
+    category: "AI & Career Preparation Platform",
+    type: "fullstack",
+    isSpotlight: true,
+
+    tagline:
+      "Practice Role-Based Mock Interviews with AI Resume Analysis, Smart Voice Follow-ups & Real-Time Performance Evaluation.",
+
+    description:
+      "A full-stack MERN (MongoDB, Express.js, React.js, Node.js) AI-powered interview preparation platform that conducts realistic, role-based mock interviews. Users can sign in seamlessly with Firebase Google Authentication and receive 100 free credits to get started. The platform analyzes uploaded resumes to generate tailored questions, conducts smart voice-based interviews with adaptive follow-ups under a timer-based simulation, and evaluates answers to generate a detailed performance score. Includes complete interview history tracking and Razorpay payment gateway integration for purchasing additional credits.",
+
+    image: AIInterviewImage,
+
+    liveLink: "https://ai-aakash-interview.netlify.app/",
+    githubLink: "https://github.com/Aakash21231382/AI-Interview.git",
+
+    accentColor: "#FF5722",
+    glowColor: "rgba(255, 87, 34, 0.35)",
+
+    features: [
+      "📄 [AI Resume Analysis]: Analyzes user resumes to generate personalized, skill-specific interview questions",
+
+      "🎙️ [Smart Voice Interview]: Interactive voice-based mock interviews with dynamic AI follow-up questions based on user responses",
+
+      "🎯 [Role & Experience Selection]: Adapts interview difficulty and question sets based on the selected job role and experience level",
+
+      "⏱️ [Timer-Based Simulation]: Real-time countdown tracking to simulate genuine interview pressure",
+
+      "📊 [Real-Time Performance Scoring]: Evaluates user answers automatically and generates a detailed score and feedback report",
+
+      "🔐 [Firebase Google Login]: One-click secure authentication using Firebase Google Auth",
+
+      "🪙 [Credit System]: Rewards every new user with 100 free credits upon login to start practicing immediately",
+
+      "💳 [Razorpay Payment Gateway]: Seamless and secure online payment integration for purchasing extra interview credits",
+
+      "📜 [Interview History]: Dedicated history dashboard allowing users to review past mock interviews, answers, and scores",
+
+      "⚡ [MERN Stack Architecture]: Built with React.js, Node.js, Express.js, and MongoDB for fast performance and scalable data storage"
+    ],
+
+    techStack: [
+      { name: "MongoDB", color: "#47A248" },
+      { name: "Express.js", color: "#000000" },
+      { name: "React.js", color: "#61DAFB" },
+      { name: "Node.js", color: "#22C55E" },
+      { name: "Firebase Auth", color: "#FFCA28" },
+      { name: "Razorpay", color: "#0C2340" },
+      { name: "AI Integration", color: "#FF5722" },
+      { name: "JavaScript", color: "#F7DF1E" },
+      { name: "REST APIs", color: "#009688" },
+      { name: "CSS3", color: "#264DE4" }
     ],
   },
 ];
