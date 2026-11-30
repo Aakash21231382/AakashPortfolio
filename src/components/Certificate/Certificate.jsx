@@ -20,6 +20,7 @@ import Introduction from "../../assets/introduction.png";
 import Advance from "../../assets/advance-azure.png";
 import Cloud from '../../assets/cloud.png';
 import IOT from '../../assets/iot.png';
+import CyberSecurity from '../../assets/CyberSecurity.png';
 
 const myCertificates = [
   {
